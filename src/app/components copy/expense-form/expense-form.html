@@ -1,0 +1,134 @@
+<div class="expense-form-container">
+  <div class="form-card">
+    <h2>{{ isEditMode ? 'Edit Expense' : 'Add New Expense' }}</h2>
+
+    <!-- Current Trip Info -->
+    <div class="trip-info" *ngIf="isInTripContext()">
+      <div class="trip-badge">
+        <span class="trip-icon">✈️</span>
+        <span class="trip-name">{{ getCurrentTripName() }}</span>
+      </div>
+      <p class="trip-description">
+        All trip members are selected by default for expense splitting.
+      </p>
+    </div>
+
+    <form [formGroup]="expenseForm" (ngSubmit)="onSubmit()" class="expense-form">
+      <!-- Description Field -->
+      <div class="form-group">
+        <label for="description">Description</label>
+        <input
+          type="text"
+          id="description"
+          formControlName="description"
+          placeholder="e.g., Dinner at restaurant"
+          class="form-control"
+          [class.error]="
+            expenseForm.get('description')?.invalid && expenseForm.get('description')?.touched
+          "
+        />
+        <div
+          class="error-message"
+          *ngIf="expenseForm.get('description')?.invalid && expenseForm.get('description')?.touched"
+        >
+          <span *ngIf="expenseForm.get('description')?.errors?.['required']"
+            >Description is required</span
+          >
+          <span *ngIf="expenseForm.get('description')?.errors?.['minlength']"
+            >Description must be at least 3 characters</span
+          >
+        </div>
+      </div>
+
+      <!-- Amount Field -->
+      <div class="form-group">
+        <label for="amount">Amount ($)</label>
+        <input
+          type="number"
+          id="amount"
+          formControlName="amount"
+          placeholder="0.00"
+          step="0.01"
+          min="0.01"
+          class="form-control"
+          [class.error]="expenseForm.get('amount')?.invalid && expenseForm.get('amount')?.touched"
+        />
+        <div
+          class="error-message"
+          *ngIf="expenseForm.get('amount')?.invalid && expenseForm.get('amount')?.touched"
+        >
+          <span *ngIf="expenseForm.get('amount')?.errors?.['required']">Amount is required</span>
+          <span *ngIf="expenseForm.get('amount')?.errors?.['min']"
+            >Amount must be greater than 0</span
+          >
+        </div>
+      </div>
+
+      <!-- Paid By Field -->
+      <div class="form-group">
+        <label for="paidBy">Paid By</label>
+        <select
+          id="paidBy"
+          formControlName="paidBy"
+          class="form-control"
+          [class.error]="expenseForm.get('paidBy')?.invalid && expenseForm.get('paidBy')?.touched"
+        >
+          <option value="">Select who paid</option>
+          <option *ngFor="let member of members" [value]="member">
+            {{ member }}
+          </option>
+        </select>
+        <div
+          class="error-message"
+          *ngIf="expenseForm.get('paidBy')?.invalid && expenseForm.get('paidBy')?.touched"
+        >
+          Please select who paid for this expense
+        </div>
+      </div>
+
+      <!-- Split Between Section -->
+      <div class="form-group">
+        <label>Split Between</label>
+        <div class="split-controls">
+          <button type="button" class="btn-secondary" (click)="selectAllMembers()">
+            Select All
+          </button>
+          <button type="button" class="btn-secondary" (click)="clearAllMembers()">Clear All</button>
+        </div>
+
+        <div class="members-grid">
+          <div
+            *ngFor="let member of members"
+            class="member-checkbox"
+            [class.selected]="isMemberInSplit(member)"
+            (click)="toggleMemberInSplit(member)"
+          >
+            <div class="checkbox">
+              <span class="checkmark" *ngIf="isMemberInSplit(member)">✓</span>
+            </div>
+            <span class="member-name">{{ member }}</span>
+          </div>
+        </div>
+
+        <div
+          class="error-message"
+          *ngIf="
+            expenseForm.get('splitBetween')?.invalid && expenseForm.get('splitBetween')?.touched
+          "
+        >
+          Please select at least one person to split with
+        </div>
+      </div>
+
+      <!-- Submit and Cancel Buttons -->
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" [disabled]="expenseForm.invalid">
+          {{ isEditMode ? 'Update Expense' : 'Add Expense' }}
+        </button>
+        <button *ngIf="isEditMode" type="button" class="btn-secondary" (click)="cancelEdit()">
+          Cancel Edit
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

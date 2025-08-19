@@ -1,0 +1,501 @@
+@use 'sass:color';
+
+// Variables
+$primary-color: #4f46e5;
+$primary-hover: #4338ca;
+$secondary-color: #64748b;
+$success-color: #10b981;
+$danger-color: #ef4444;
+$warning-color: #f59e0b;
+$background-color: #f8fafc;
+$card-background: #ffffff;
+$border-color: #e2e8f0;
+$text-primary: #1e293b;
+$text-secondary: #64748b;
+$shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+$shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+.trip-form-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  max-width: 100%;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+// Form Card
+.form-card {
+  background-color: $card-background;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: $shadow-md;
+  border: 1px solid $border-color;
+
+  h2 {
+    color: $text-primary;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &::before {
+      content: '✈️';
+      font-size: 1.25rem;
+    }
+  }
+}
+
+// Form Styles
+.trip-form {
+  .form-group {
+    margin-bottom: 1.5rem;
+
+    label {
+      display: block;
+      font-weight: 500;
+      color: $text-primary;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid $border-color;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+      background-color: $card-background;
+
+      &:focus {
+        outline: none;
+        border-color: $primary-color;
+        box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+      }
+
+      &.error {
+        border-color: $danger-color;
+        box-shadow: 0 0 0 3px rgba($danger-color, 0.1);
+      }
+
+      &::placeholder {
+        color: $text-secondary;
+      }
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .error-message {
+      color: $danger-color;
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+
+      &::before {
+        content: '⚠️';
+        font-size: 0.75rem;
+      }
+    }
+  }
+
+  // Add Member Form
+  .add-member-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+
+    input {
+      flex: 1;
+    }
+
+    .btn-secondary {
+      padding: 0.75rem 1rem;
+      background-color: $success-color;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+
+      &:hover {
+        background-color: color.adjust($success-color, $lightness: -10%);
+      }
+    }
+  }
+
+  // Members List
+  .members-list {
+    h4 {
+      color: $text-primary;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .member-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem;
+      border: 1px solid $border-color;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      background-color: rgba($background-color, 0.5);
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .member-name {
+        font-weight: 500;
+        color: $text-primary;
+      }
+
+      .btn-remove {
+        width: 24px;
+        height: 24px;
+        background-color: $danger-color;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background-color: color.adjust($danger-color, $lightness: -10%);
+          transform: scale(1.1);
+        }
+      }
+    }
+  }
+
+  // Form Actions
+  .form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+
+    .btn-primary {
+      flex: 1;
+      padding: 1rem;
+      background: linear-gradient(135deg, $primary-color 0%, $primary-hover 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: $shadow-sm;
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: $shadow-md;
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+    }
+
+    .btn-secondary {
+      padding: 1rem 1.5rem;
+      background-color: $secondary-color;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: color.adjust($secondary-color, $lightness: -10%);
+        transform: translateY(-1px);
+      }
+    }
+  }
+}
+
+// Trips Card
+.trips-card {
+  background-color: $card-background;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: $shadow-md;
+  border: 1px solid $border-color;
+  height: fit-content;
+
+  h3 {
+    color: $text-primary;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &::before {
+      content: '🗺️';
+      font-size: 1rem;
+    }
+  }
+
+  // Trips List
+  .trips-list {
+    .trip-item {
+      border: 2px solid $border-color;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      transition: all 0.2s ease;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      &.active {
+        border-color: $primary-color;
+        background-color: rgba($primary-color, 0.05);
+      }
+
+      .trip-info {
+        h4 {
+          color: $text-primary;
+          font-size: 1.125rem;
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+        }
+
+        .trip-description {
+          color: $text-secondary;
+          font-size: 0.875rem;
+          margin-bottom: 0.75rem;
+          line-height: 1.4;
+        }
+
+        .trip-meta {
+          display: flex;
+          gap: 1rem;
+          margin-bottom: 0.75rem;
+          font-size: 0.75rem;
+          color: $text-secondary;
+
+          .member-count {
+            font-weight: 500;
+          }
+        }
+
+        .trip-members {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          margin-bottom: 1rem;
+
+          .member-tag {
+            background-color: rgba($primary-color, 0.1);
+            color: $primary-color;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+          }
+        }
+      }
+
+      .trip-actions {
+        display: flex;
+        gap: 0.5rem;
+
+        .btn-select {
+          flex: 1;
+          padding: 0.5rem 1rem;
+          background-color: $secondary-color;
+          color: white;
+          border: none;
+          border-radius: 6px;
+          font-size: 0.875rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.2s ease;
+
+          &:hover {
+            background-color: color.adjust($secondary-color, $lightness: -10%);
+          }
+
+          &.selected {
+            background-color: $success-color;
+
+            &:hover {
+              background-color: color.adjust($success-color, $lightness: -10%);
+            }
+          }
+        }
+
+        .btn-edit {
+          padding: 0.5rem 1rem;
+          background-color: $primary-color;
+          color: white;
+          border: none;
+          border-radius: 6px;
+          font-size: 0.875rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.2s ease;
+
+          &:hover {
+            background-color: color.adjust($primary-color, $lightness: -10%);
+          }
+        }
+
+        .btn-delete {
+          padding: 0.5rem 1rem;
+          background-color: $danger-color;
+          color: white;
+          border: none;
+          border-radius: 6px;
+          font-size: 0.875rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.2s ease;
+
+          &:hover {
+            background-color: color.adjust($danger-color, $lightness: -10%);
+          }
+        }
+      }
+    }
+  }
+
+  .no-trips {
+    text-align: center;
+    padding: 2rem;
+    color: $text-secondary;
+
+    p {
+      font-size: 1rem;
+      margin: 0;
+    }
+  }
+
+  // Navigation Section
+  .navigation-section {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid $border-color;
+
+    h4 {
+      color: $text-primary;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 0.75rem;
+      background: linear-gradient(135deg, $primary-color 0%, $primary-hover 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: $shadow-sm;
+
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: $shadow-md;
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .trip-form-container {
+    gap: 1rem;
+  }
+
+  .form-card,
+  .trips-card {
+    padding: 1.5rem;
+
+    h2,
+    h3 {
+      font-size: 1.25rem;
+    }
+  }
+
+  .trip-form {
+    .add-member-form {
+      flex-direction: column;
+
+      .btn-secondary {
+        text-align: center;
+      }
+    }
+  }
+
+  .trips-card {
+    .trip-item {
+      .trip-actions {
+        flex-direction: column;
+
+        .btn-select,
+        .btn-edit,
+        .btn-delete {
+          text-align: center;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .form-card,
+  .trips-card {
+    padding: 1rem;
+  }
+
+  .trip-form {
+    .form-group {
+      margin-bottom: 1rem;
+
+      .form-control {
+        padding: 0.625rem 0.875rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    .btn-primary {
+      padding: 0.875rem;
+      font-size: 0.875rem;
+    }
+  }
+}

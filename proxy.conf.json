@@ -1,0 +1,14 @@
+{
+  "/firestore/*": {
+    "target": "https://firestore.googleapis.com",
+    "secure": true,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/google.firestore.v1.Firestore/*": {
+    "target": "https://firestore.googleapis.com",
+    "secure": true,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

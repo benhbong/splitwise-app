@@ -1,0 +1,64 @@
+<div class="expense-list-container">
+  <div class="list-header">
+    <h2>Expense History</h2>
+    <div class="total-info">
+      <span class="total-label">Total Expenses:</span>
+      <span class="total-amount">{{ formatAmount(totalExpenses) }}</span>
+    </div>
+  </div>
+
+  <div class="expense-table-container" *ngIf="expenses.length > 0; else noExpenses">
+    <table class="expense-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Paid By</th>
+          <th>Split Between</th>
+          <th>Per Person</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let expense of expenses" class="expense-row">
+          <td class="date-cell">{{ formatDate(expense.date) }}</td>
+          <td class="description-cell">{{ expense.description }}</td>
+          <td class="amount-cell">{{ formatAmount(expense.amount) }}</td>
+          <td class="paid-by-cell">
+            <span class="paid-by-badge">{{ expense.paidBy }}</span>
+          </td>
+          <td class="split-cell">
+            <div class="split-members">
+              <span
+                *ngFor="let member of expense.splitBetween; let last = last"
+                class="member-badge"
+              >
+                {{ member }}{{ !last ? ',' : '' }}
+              </span>
+            </div>
+          </td>
+          <td class="per-person-cell">{{ getPerPersonAmount(expense) }}</td>
+          <td class="actions-cell">
+            <div class="action-buttons">
+              <button class="btn-edit" (click)="editExpenseItem(expense)" title="Edit expense">
+                ✏️
+              </button>
+              <button class="btn-delete" (click)="deleteExpense(expense.id)" title="Delete expense">
+                🗑️
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noExpenses>
+    <div class="no-expenses">
+      <div class="no-expenses-icon">💰</div>
+      <h3>No expenses yet</h3>
+      <p>Add your first expense to get started!</p>
+    </div>
+  </ng-template>
+</div>

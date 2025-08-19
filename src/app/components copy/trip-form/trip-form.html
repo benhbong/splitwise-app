@@ -1,0 +1,127 @@
+<div class="trip-form-container">
+  <!-- Create New Trip Card -->
+  <div class="form-card">
+    <h2>{{ isEditMode ? 'Edit Trip' : 'Create New Trip' }}</h2>
+
+    <form [formGroup]="tripForm" (ngSubmit)="onSubmit()" class="trip-form">
+      <!-- Trip Name -->
+      <div class="form-group">
+        <label for="tripName">Trip Name *</label>
+        <input
+          id="tripName"
+          type="text"
+          formControlName="name"
+          class="form-control"
+          placeholder="Enter trip name (e.g., 'Weekend Trip to Paris')"
+          [class.error]="tripForm.get('name')?.invalid && tripForm.get('name')?.touched"
+        />
+        <div
+          *ngIf="tripForm.get('name')?.invalid && tripForm.get('name')?.touched"
+          class="error-message"
+        >
+          Trip name is required and must be at least 3 characters long.
+        </div>
+      </div>
+
+      <!-- Trip Description -->
+      <div class="form-group">
+        <label for="tripDescription">Description (Optional)</label>
+        <textarea
+          id="tripDescription"
+          formControlName="description"
+          class="form-control"
+          placeholder="Enter trip description"
+          rows="3"
+        ></textarea>
+      </div>
+
+      <!-- Add Members Section -->
+      <div class="form-group">
+        <label>Trip Members *</label>
+        <div class="add-member-form">
+          <input
+            type="text"
+            [(ngModel)]="newMemberName"
+            (keyup.enter)="addMember()"
+            class="form-control"
+            placeholder="Enter member name"
+            [ngModelOptions]="{ standalone: true }"
+          />
+          <button type="button" class="btn-secondary" (click)="addMember()">Add Member</button>
+        </div>
+
+        <!-- Members List -->
+        <div class="members-list" *ngIf="members.length > 0">
+          <h4>Added Members ({{ members.length }})</h4>
+          <div class="member-item" *ngFor="let member of members">
+            <span class="member-name">{{ member }}</span>
+            <button type="button" class="btn-remove" (click)="removeMember(member)">×</button>
+          </div>
+        </div>
+
+        <div
+          *ngIf="tripForm.get('members')?.invalid && tripForm.get('members')?.touched"
+          class="error-message"
+        >
+          At least one member is required.
+        </div>
+      </div>
+
+      <!-- Submit and Cancel Buttons -->
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" [disabled]="tripForm.invalid">
+          {{ isEditMode ? 'Update Trip' : 'Create Trip' }}
+        </button>
+        <button *ngIf="isEditMode" type="button" class="btn-secondary" (click)="cancelEdit()">
+          Cancel Edit
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Existing Trips Card -->
+  <div class="trips-card">
+    <h3>Your Trips</h3>
+
+    <div class="trips-list" *ngIf="trips.length > 0">
+      <div class="trip-item" *ngFor="let trip of trips" [class.active]="isCurrentTrip(trip)">
+        <div class="trip-info">
+          <h4>{{ trip.name }}</h4>
+          <p *ngIf="trip.description" class="trip-description">{{ trip.description }}</p>
+          <div class="trip-meta">
+            <span class="member-count">{{ trip.members.length }} members</span>
+            <span class="trip-date">{{ trip.createdAt | date : 'shortDate' }}</span>
+          </div>
+          <div class="trip-members">
+            <span class="member-tag" *ngFor="let member of trip.members">{{ member }}</span>
+          </div>
+        </div>
+
+        <div class="trip-actions">
+          <button
+            type="button"
+            class="btn-select"
+            [class.selected]="isCurrentTrip(trip)"
+            (click)="selectTrip(trip)"
+          >
+            {{ isCurrentTrip(trip) ? 'Selected' : 'Select' }}
+          </button>
+          <button type="button" class="btn-edit" (click)="editTrip(trip)">Edit</button>
+          <button type="button" class="btn-delete" (click)="deleteTrip(trip.id)">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="no-trips" *ngIf="trips.length === 0">
+      <p>No trips created yet. Create your first trip above!</p>
+    </div>
+
+    <!-- Navigation to Expense Form -->
+    <div class="navigation-section" *ngIf="currentTrip">
+      <h4>Current Trip: {{ currentTrip.name }}</h4>
+      <button type="button" class="btn-primary" (click)="goToExpenseForm()">
+        Add Expenses for This Trip
+      </button>
+    </div>
+  </div>
+</div>

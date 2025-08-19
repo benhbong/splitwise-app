@@ -1,0 +1,109 @@
+<div class="split-summary-container">
+  <div class="summary-header">
+    <h2>Split Summary</h2>
+
+    <!-- Trip Context Info -->
+    <div class="trip-context" *ngIf="isInTripContext()">
+      <div class="trip-info">
+        <span class="trip-icon">✈️</span>
+        <span class="trip-name">{{ getTripName() }}</span>
+      </div>
+      <div class="trip-stats">
+        <span class="stat-item">
+          <span class="stat-icon">👥</span>
+          {{ getTripMemberCount() }} members
+        </span>
+        <span class="stat-item">
+          <span class="stat-icon">🧾</span>
+          {{ getTripExpenseCount() }} expenses
+        </span>
+      </div>
+    </div>
+
+    <div class="total-expenses">
+      <span class="total-label">{{
+        isInTripContext() ? 'Trip Total:' : 'Total Group Expenses:'
+      }}</span>
+      <span class="total-amount">{{ formatAmount(totalExpenses) }}</span>
+    </div>
+  </div>
+
+  <div class="summary-content" *ngIf="splitResults.length > 0; else noSplits">
+    <div class="balance-status" [class.balanced]="isBalanced()">
+      <div class="status-icon">{{ isBalanced() ? '✅' : '⚖️' }}</div>
+      <div class="status-text">
+        {{
+          isBalanced()
+            ? 'All expenses are balanced!'
+            : 'Expenses need to be
+        settled'
+        }}
+      </div>
+    </div>
+
+    <div class="split-sections">
+      <!-- People who are owed money -->
+      <div class="split-section owed-section" *ngIf="getOwedResults().length > 0">
+        <h3 class="section-title owed-title">
+          <span class="title-icon">💰</span>
+          Money to Collect
+        </h3>
+        <div class="results-list">
+          <div *ngFor="let result of getOwedResults()" class="result-item owed-item">
+            <div class="person-info">
+              <span class="person-name">{{ result.person }}</span>
+              <span class="amount owed-amount">+{{ formatAmount(result.amount) }}</span>
+            </div>
+            <div class="result-description">
+              {{ result.person }} is owed {{ formatAmount(result.amount) }}
+            </div>
+          </div>
+        </div>
+        <div class="section-total">
+          <span class="total-label">Total to Collect:</span>
+          <span class="total-amount owed-total">{{ formatAmount(getTotalOwed()) }}</span>
+        </div>
+      </div>
+
+      <!-- People who owe money -->
+      <div class="split-section owes-section" *ngIf="getOwesResults().length > 0">
+        <h3 class="section-title owes-title">
+          <span class="title-icon">💸</span>
+          Money to Pay
+        </h3>
+        <div class="results-list">
+          <div *ngFor="let result of getOwesResults()" class="result-item owes-item">
+            <div class="person-info">
+              <span class="person-name">{{ result.person }}</span>
+              <span class="amount owes-amount">-{{ formatAmount(result.amount) }}</span>
+            </div>
+            <div class="result-description">
+              {{ result.person }} owes {{ formatAmount(result.amount) }}
+            </div>
+          </div>
+        </div>
+        <div class="section-total">
+          <span class="total-label">Total to Pay:</span>
+          <span class="total-amount owes-total">{{ formatAmount(getTotalOwes()) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settlement suggestions -->
+    <div class="settlement-suggestions" *ngIf="!isBalanced()">
+      <h4>Settlement Suggestions</h4>
+      <div class="suggestion-text">
+        <p>To settle all expenses, people who owe money should pay those who are owed money.</p>
+        <p>Total amount to be transferred: {{ formatAmount(getTotalOwed()) }}</p>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noSplits>
+    <div class="no-splits">
+      <div class="no-splits-icon">📊</div>
+      <h3>No expenses to split</h3>
+      <p>Add some expenses to see the split summary!</p>
+    </div>
+  </ng-template>
+</div>
